@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="center">
+  <h1>Dear Eshu,</h1>
+  <div id="letter"></div>
+  <button onclick="makeWish()">Make a Wish 🎂</button>
+</div>
+
+<audio id="bdaySong" autoplay loop>
+  <source src="music/birthday.mp3">
+</audio>
+
+<script>
+let text = `
+So you found this secret page.
+
+From meeting online to random video calls to your chaotic creator energy,
+you made ordinary moments feel cinematic.
+
+I loooooove ur family.
+That’s where your story started.
+And trust me, you’re becoming something huge.
+
+2k to 25.2k followers today.
+1M soon.
+But I’ll always remember you as the guy who laughs mid-call.
+
+Happy 21st Birthday, Eshu.
+Don’t forget this girl from Edinburgh cheering for you.
+
+— Krisha
+`;
+
+let i = 0;
+function typeWriter(){
+  if(i < text.length){
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+typeWriter();
+
+// FORCE PLAY FROM BEGINNING AFTER FIRST USER CLICK
+document.addEventListener("click", () => {
+  let song = document.getElementById("bdaySong");
+  song.currentTime = 0;   // start from beginning
+  song.loop = true;
+  song.play();
+}, { once: true });
+
+function makeWish(){
+  document.querySelector("button").innerText = "Wish granted ✨";
+  alert("Wish uploaded to universe servers... 🌌");
+
+  setTimeout(() => {
+    window.location.href = "replay.html";
+  }, 2500);
+}
+</script>
+
+</body>
+</html>
